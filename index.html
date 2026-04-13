@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodExpress | Ovqat Yetkazib Berish Xizmati</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="loader-wrapper" id="loader">
+        <div class="food-loader">
+            <div class="plate"></div>
+            <div class="fork"></div>
+            <div class="knife"></div>
+        </div>
+        <p class="loading-text">Ovqat tayyorlanmoqda...</p>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="top-bar">
+                    <div class="contact-info">
+                        <span><i class="fas fa-phone"></i> +998 71 200 00 01</span>
+                        <span><i class="fas fa-envelope"></i> info@foodexpress.uz</span>
+                    </div>
+                    <div class="working-hours">
+                        <i class="fas fa-clock"></i> Ish vaqti: 09:00 - 23:00
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="header-main">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h1>FoodExpress</h1>
+                            <p>Ovqat yetkazib berish</p>
+                        </div>
+                    </div>
+                    <nav class="nav-menu">
+                        <a href="#" class="nav-link active" data-section="home">Bosh sahifa</a>
+                        <a href="#" class="nav-link" data-section="restaurants">Restoranlar</a>
+                        <a href="#" class="nav-link" data-section="order">Buyurtma berish</a>
+                        <a href="#" class="nav-link" data-section="tracking">Kuzatish</a>
+                        <a href="#" class="nav-link" data-section="contact">Bog'lanish</a>
+                    </nav>
+                    <div class="header-actions">
+                        <button class="cart-btn" id="cartBtn">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </button>
+                        <button class="user-btn">
+                            <i class="fas fa-user"></i>
+                        </button>
+                        <button class="mobile-menu-btn" id="mobileMenuBtn">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="homeSection" class="section active">
+            <!-- Hero -->
+            <div class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <div class="hero-text">
+                            <span class="hero-badge">🍕 30% CHEGIRMA</span>
+                            <h1>Sevimli taomingizni <span class="highlight">30 daqiqada</span> yetkazamiz</h1>
+                            <p>Eng yaxshi restoranlardan taomlarni buyurtma qiling va tez yetkazib berishdan zavqlaning!</p>
+                            <div class="hero-buttons">
+                                <button class="btn-primary" onclick="showSection('restaurants')">
+                                    <i class="fas fa-search"></i> Restoranlarni ko'rish
+                                </button>
+                                <button class="btn-secondary" onclick="showSection('order')">
+                                    <i class="fas fa-shopping-bag"></i> Buyurtma berish
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hero-image">
+                            <div class="floating-food food1">
+                                <i class="fas fa-hamburger"></i>
+                                <span>Burger</span>
+                            </div>
+                            <div class="floating-food food2">
+                                <i class="fas fa-pizza-slice"></i>
+                                <span>Pizza</span>
+                            </div>
+                            <div class="floating-food food3">
+                                <i class="fas fa-mug-hot"></i>
+                                <span>Kofe</span>
+                            </div>
+                            <div class="floating-food food4">
+                                <i class="fas fa-ice-cream"></i>
+                                <span>Desert</span>
+                            </div>
+                            <img src="https://cdn-icons-png.flaticon.com/512/3047/3047929.png" alt="Delivery" class="hero-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="categories">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Kategoriyalar <span class="highlight">bo'yicha</span></h2>
+                        <p>O'zingizga yoqqan taomni tanlang</p>
+                    </div>
+                    <div class="categories-slider">
+                        <div class="category-item" onclick="filterByCategory('all')">
+                            <i class="fas fa-utensils"></i>
+                            <span>Hammasi</span>
+                        </div>
+                        <div class="category-item" onclick="filterByCategory('uzbek')">
+                            <i class="fas fa-drumstick-bite"></i>
+                            <span>Milliy taomlar</span>
+                        </div>
+                        <div class="category-item" onclick="filterByCategory('fastfood')">
+                            <i class="fas fa-hamburger"></i>
+                            <span>Fast Food</span>
+                        </div>
+                        <div class="category-item" onclick="filterByCategory('pizza')">
+                            <i class="fas fa-pizza-slice"></i>
+                            <span>Pitsa</span>
+                        </div>
+                        <div class="category-item" onclick="filterByCategory('sushi')">
+                            <i class="fas fa-fish"></i>
+                            <span>Sushe</span>
+                        </div>
+                        <div class="category-item" onclick="filterByCategory('drinks')">
+                            <i class="fas fa-coffee"></i>
+                            <span>Ichimliklar</span>
+                        </div>
+                        <div class="category-item" onclick="filterByCategory('desserts')">
+                            <i class="fas fa-cake"></i>
+                            <span>Desertlar</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Popular Restaurants -->
+            <div class="popular-restaurants">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Eng <span class="highlight">Ommabop</span> Restoranlar</h2>
+                        <p>Eng ko'p buyurtma qilingan restoranlar</p>
+                    </div>
+                    <div class="restaurants-grid" id="popularRestaurantsGrid"></div>
+                </div>
+            </div>
+
+            <!-- Special Offers -->
+            <div class="offers">
+                <div class="container">
+                    <div class="offers-banner">
+                        <div class="offers-content">
+                            <span class="offer-badge">CHEGIRMA</span>
+                            <h2>Birinchi buyurtmangizga <span class="highlight">20% chegirma</span></h2>
+                            <p>Foydalanish kodi: <strong>FOOD20</strong></p>
+                            <button class="btn-primary" onclick="showSection('restaurants')">Buyurtma berish</button>
+                        </div>
+                        <div class="offers-image">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Restaurants Section -->
+        <section id="restaurantsSection" class="section">
+            <div class="restaurants-container">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Barcha <span class="highlight">Restoranlar</span></h2>
+                        <p>Sizga eng yaqin restoranlardan tanlang</p>
+                    </div>
+                    <div class="restaurants-search">
+                        <input type="text" id="restaurantSearch" placeholder="Restoran yoki taom nomini qidirish..." onkeyup="searchRestaurants()">
+                        <button class="btn-primary"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="restaurants-grid" id="allRestaurantsGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Section -->
+        <section id="orderSection" class="section">
+            <div class="order-container">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Buyurtma <span class="highlight">Berish</span></h2>
+                        <p>Taomingizni tanlang va buyurtma bering</p>
+                    </div>
+                    <div class="order-wrapper">
+                        <div class="menu-sidebar">
+                            <div class="restaurant-selector">
+                                <h3><i class="fas fa-store"></i> Restoran tanlang</h3>
+                                <select id="restaurantSelect" onchange="loadRestaurantMenu()">
+                                    <option value="">Restoran tanlang...</option>
+                                </select>
+                            </div>
+                            <div class="cart-summary">
+                                <h3><i class="fas fa-shopping-cart"></i> Savatcha</h3>
+                                <div id="cartSummaryItems" class="cart-items-summary">
+                                    <p class="empty-cart-msg">Savatcha bo'sh</p>
+                                </div>
+                                <div class="cart-summary-total">
+                                    <span>Jami:</span>
+                                    <strong id="cartSummaryTotal">0 so'm</strong>
+                                </div>
+                                <button class="btn-primary btn-block" onclick="submitOrder()">
+                                    <i class="fas fa-check-circle"></i> Buyurtma berish
+                                </button>
+                            </div>
+                        </div>
+                        <div class="menu-items" id="menuItems">
+                            <div class="select-restaurant-msg">
+                                <i class="fas fa-store"></i>
+                                <p>Iltimos, avval restoranni tanlang</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tracking Section -->
+        <section id="trackingSection" class="section">
+            <div class="tracking-container">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Buyurtmani <span class="highlight">Kuzatish</span></h2>
+                        <p>Buyurtma raqamingiz orqali taomingizni kuzating</p>
+                    </div>
+                    <div class="tracking-box">
+                        <div class="tracking-input-group">
+                            <input type="text" id="trackingNumber" placeholder="Buyurtma raqamini kiriting (masalan: FOOD-12345)">
+                            <button onclick="trackOrder()" class="btn-primary">
+                                <i class="fas fa-search"></i> Kuzatish
+                            </button>
+                        </div>
+                        <div id="trackingResult" class="tracking-result"></div>
+                        <div id="orderDetails" class="order-details"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contactSection" class="section">
+            <div class="contact-container">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Biz bilan <span class="highlight">Bog'lanish</span></h2>
+                        <p>Savollaringiz bo'lsa, biz bilan bog'laning</p>
+                    </div>
+                    <div class="contact-wrapper">
+                        <div class="contact-info">
+                            <div class="contact-card">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <h3>Manzil</h3>
+                                <p>Toshkent shahri, Chilonzor tumani, 12-uy</p>
+                            </div>
+                            <div class="contact-card">
+                                <i class="fas fa-phone-alt"></i>
+                                <h3>Telefon</h3>
+                                <p>+998 71 200 00 01</p>
+                                <p>+998 90 123 45 67</p>
+                            </div>
+                            <div class="contact-card">
+                                <i class="fas fa-envelope"></i>
+                                <h3>Email</h3>
+                                <p>info@foodexpress.uz</p>
+                            </div>
+                            <div class="contact-card">
+                                <i class="fas fa-clock"></i>
+                                <h3>Ish vaqti</h3>
+                                <p>Dushanba - Yakshanba: 09:00 - 23:00</p>
+                            </div>
+                        </div>
+                        <div class="contact-form">
+                            <form id="contactForm">
+                                <div class="form-group">
+                                    <input type="text" placeholder="Ismingiz" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" placeholder="Email manzilingiz" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="tel" placeholder="Telefon raqam">
+                                </div>
+                                <div class="form-group">
+                                    <textarea rows="4" placeholder="Xabaringiz"></textarea>
+                                </div>
+                                <button type="submit" class="btn-primary btn-block">Yuborish</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Savatcha</h3>
+            <button class="close-cart" id="closeCart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItemsList">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-basket"></i>
+                <p>Savatcha bo'sh</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Jami:</span>
+                <strong id="cartTotalPrice">0 so'm</strong>
+            </div>
+            <button class="btn-primary btn-block" onclick="goToOrder()">Buyurtma berish</button>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon"><i class="fas fa-check-circle"></i></div>
+            <h2>Buyurtma qabul qilindi!</h2>
+            <p>Sizning buyurtma raqamingiz: <strong id="orderNumber"></strong></p>
+            <p>Taxminiy yetkazib berish vaqti: <strong id="deliveryTime"></strong></p>
+            <button class="btn-primary" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-utensils"></i>
+                        <h3>FoodExpress</h3>
+                    </div>
+                    <p>Tez, sifatli va mazali ovqat yetkazib berish xizmati</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Xizmatlar</h4>
+                    <ul>
+                        <li><a href="#">Tez yetkazib berish</a></li>
+                        <li><a href="#">Restoranlar</a></li>
+                        <li><a href="#">Aksiyalar</a></li>
+                        <li><a href="#">Gift kartalar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Foydali</h4>
+                    <ul>
+                        <li><a href="#">Buyurtma kuzatish</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Kuryer bo'lish</a></li>
+                        <li><a href="#">Restoran bo'lish</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Bog'lanish</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +998 71 200 00 01</li>
+                        <li><i class="fas fa-envelope"></i> info@foodexpress.uz</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Toshkent shahri</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FoodExpress. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
